@@ -154,17 +154,57 @@ export async function sortCard(action, index) {
   }
 }
 
-// 設置商品規格
+// 設置商品規格 (雙規格的... 重新設置規格子選項)
 export async function handleChooseSetGoodsSkusCard(id, data) {
+  // 找到當前id的數據,curItem數據格式下入:
+  // data: {
+  //   goodsSkusCardValue : [
+  //     {
+  //       goods_skus_card_id: "1537",
+  //       id: "6199",
+  //       name: "內存",
+  //       order: 50,
+  //       subNewName:"32g",
+  //       value:"32g"
+  //     },...
+  //   ],
+  //   goods_id:27,
+  //   id:1537,
+  //   loading: false,
+  //   name: "內存",
+  //   newName: "內存",
+  //   order:3,
+  //   type:0
+  // }
+  let curItem = sku_card_list.value.find(item => item.id === id)
+  curItem.loading = true
   try {
     await chooseAndSetGoodsSkusCard(id, data)
     .then(res => {
+      // data: {
+      //   goods_skus_card: {id: '1537', name: "測試"},
+      //   goods_skus_card_value : [
+      //     {
+      //       goods_skus_card_id: "1537",
+      //       id: "6199",
+      //       name: "測試",
+      //       order: 50,
+      //       value:"sss"
+      //     },...
+      //   ]
+      // }
       if(res.msg === "ok"){
-       console.log("ewwegeeeee", res)
+        // 更新數據 name & newName都要更新
+        curItem.name = curItem.newName = res.data.goods_skus_card.name
+        // 更新curItem的goodsSkusCardValue陣列數據
+        curItem.goodsSkusCardValue = res.data.goods_skus_card_value.map(o => {
+          o.subNewName = o.value || "屬性值"
+          return o
+        })
       }
     })
     .finally(() => {
-      bodyLoading.value = false
+      curItem.loading = false
     })
   } catch(err) {
     console.log('err ======', err)

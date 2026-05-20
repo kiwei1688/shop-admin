@@ -72,7 +72,7 @@
   <!-- 規格選擇彈窗 -->
   <ChooseSku ref="ChooseSkuRef"/>
 </template>
-
+ 
 <script setup>
 import { ref } from 'vue'
 import ChooseSku from "@/components/ChooseSku.vue"
