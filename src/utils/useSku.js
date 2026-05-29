@@ -1,4 +1,4 @@
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, computed } from 'vue'
 // api
 import { 
   createGoodsSkusCard,
@@ -18,8 +18,10 @@ import { useArrayMoveUp, useArrayMoveDown } from "@/utils/common.js"
 export const goodsId = ref(0)
 // 規格選項列表數據
 export const sku_card_list = ref([])
+// goodsSkus數據(雙規格-設置規格數據表格)
+export const sku_list = ref([])
 
-// 初始化規格選項列表 (標題)
+// 初始化規格選項列表 (標題 & 內容)
 export function initSkuCardList(d) {
   sku_card_list.value = d.data.goodsSkusCard.map(item => {
     // 防止更新name失敗,恢復預設值
@@ -32,6 +34,8 @@ export function initSkuCardList(d) {
     })
     return item
   })
+
+  sku_list.value = d.data.goodsSkus
 }
 
 // 添加規格 (雙規格)
@@ -333,5 +337,64 @@ export function initSkusCardItem(id) {
     handleInputConfirm,
     handleChange,
     createCardLoading
+  }
+}
+
+// 初始化 goodsSkus數據(雙規格-設置規格數據表格)
+export function initSkuTable(){
+  // 商品規格 標頭
+  const skuLabels = computed(() => sku_card_list.value.filter(v => v.goodsSkusCardValue.length >0))
+
+  // 獲取商品規格表頭 (商品規格 -- 銷售價/市場價/成本價/庫存......)
+  const tableThs = computed(() => {
+    let lengs = skuLabels.value.length
+    return [
+      {
+        name: "商品規格",
+        colspan: lengs, // 判斷要合併幾列上方標頭,
+        rowspan: lengs > 0 ? 1 : 2 // 上方標頭有可能只有出現一行的狀況
+      },
+      {
+        name: "銷售價",
+        width: "",
+        rowspan: 2
+      },
+      {
+        name: "市場價",
+        width: "",
+        rowspan: 2
+      },
+      {
+        name: "成本價",
+        width: "100",
+        rowspan: 2
+      },
+      {
+        name: "庫存",
+        width: "100",
+        rowspan: 2
+      },
+      {
+        name: "體積",
+        width: "100",
+        rowspan: 2
+      },
+      {
+        name: "重量",
+        width: "100",
+        rowspan: 2
+      },
+      {
+        name: "編碼",
+        width: "100",
+        rowspan: 2
+      }
+    ]
+  })
+
+  return {
+    skuLabels,
+    tableThs,
+    sku_list
   }
 }
