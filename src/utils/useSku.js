@@ -356,12 +356,12 @@ export function initSkuTable(){
       },
       {
         name: "銷售價",
-        width: "",
+        width: "100",
         rowspan: 2
       },
       {
         name: "市場價",
-        width: "",
+        width: "100",
         rowspan: 2
       },
       {

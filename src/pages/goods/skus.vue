@@ -45,6 +45,7 @@
       <!-- 多規格 form.sku_type = 1 -->
       <template v-else>
         <SkuCard/>
+        <skuTable/>
       </template>
     </el-form>
   </FormDrawer>
@@ -60,6 +61,8 @@ import { toast } from "@/utils/toast"
 import Editor from "@/components/Editor.vue"
 // 商品多規格
 import SkuCard from "./components/skuCard.vue"
+// 商品表格
+import skuTable from "./components/skuTable.vue"
 // 初始化商品規格
 import { goodsId, initSkuCardList } from "@/utils/useSku.js"
 
@@ -85,7 +88,7 @@ const open = async (row) => {
   try {
     // 接受父層傳入的api方法獲取數據
     await readGoods(goodsId.value)  
-    .then(res => {
+    .then(res => {  
       if(res.msg === "ok"){
         form.sku_type = res.data.sku_type
         form.sku_value = res.data.sku_value || {
